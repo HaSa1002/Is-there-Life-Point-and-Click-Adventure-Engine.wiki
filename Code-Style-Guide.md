@@ -1,6 +1,20 @@
 Heavily inspired by the [SFML Style Guide](https://www.sfml-dev.org/style.php)
 # General #
 * C++11 is used
+
+## Labels ##
+**Header label:**
+
+	////////////////////////////////////////////////////////////
+	// Headers
+	////////////////////////////////////////////////////////////
+
+**Attributes label:**
+
+	////////////////////////////////////////////////////////////
+	// Member data
+	////////////////////////////////////////////////////////////
+
 # Header files #
 Extension: .hpp
 1. License block
@@ -56,9 +70,6 @@ Headers are alphabetically sorted, but allways following the order:
 
 **Example:**
 
-	#ifndef PC_RENDERING
-	#define PC_RENDERING
-	
 	////////////////////////////////////////////////////////////
 	// Headers
 	////////////////////////////////////////////////////////////
@@ -75,7 +86,7 @@ Headers are alphabetically sorted, but allways following the order:
 2. Protected block
 3. Private block
 
-### Comments and Documentation ###
+## Comments and Documentation ##
 * Since the doc generating tool isn't decided yet the introduction arguments aren't finally set. Use the temporary arguments instead:
   * param
   * remark
@@ -93,3 +104,68 @@ Headers are alphabetically sorted, but allways following the order:
 * Attribute and enum comments are inline
 * Class doc is split into a short introduction sentence and a big description
 * Examples are nice, but may included later
+
+**Block Comments:**
+
+	////////////////////////////////////////////////////////////
+	// Comment
+	////////////////////////////////////////////////////////////
+
+**Function Comments:**
+
+	////////////////////////////////////////////////////////////
+	/// Adds a item to the gui draw list
+	///
+	/// Adds a shared pointer of the sf::Drawable to it's internal
+	/// gui draw list.
+	///
+	/// param object shared_ptr to the drawable
+	/// 
+	/// remark: Be carefull about the drawable object and let it
+	/// stay allive, although it's a shared_ptr, we may expect
+	/// then a few issues related to the draw list.
+	///
+	////////////////////////////////////////////////////////////
+	void addGUI(std::shared_ptr<sf::Drawable> gui_element);
+
+**Class Documentation Block:**
+
+	////////////////////////////////////////////////////////////
+	/// Class that gives a highlevel draw-API
+	///
+	////////////////////////////////////////////////////////////
+	class Rendering {
+		...
+	};
+	////////////////////////////////////////////////////////////
+	/// class pc::Rendering
+	/// 
+	/// The Rendering class is one of the foundational classes in
+	/// this engine. It allows you to render sf::Drawables and the
+	/// gui (wheter it is imgui or in the future cegui).
+	/// 
+	/// As the engine is this class not completed yet, what means
+	/// that it is constantly improved, changed and/or updated.
+	/// 
+	/// ToDos:
+	///  - Animation controlling
+	///  - Time handling
+	///  - Constant refresh time
+	///  - View handling
+	///  - Optimisations on the use of textures etc.
+	///  - General optimisations, due it's proably the most time-
+	///		critical class
+	/// 
+	////////////////////////////////////////////////////////////
+
+**Attributes and Enums:** (you get effectivly a table)
+
+	bool                                        draw_imgui = false; /// States if imGui should be drawn
+	std::vector<std::shared_ptr<sf::Drawable>>  draw_list;          /// Contains pointers to the objects, that should be drawn
+	std::vector<std::shared_ptr<sf::Drawable>>  gui_list;           /// Contains pointers to the objects, that should be drawn as gui (in foreground)
+	sf::Vector2f                                offset;             /// The absolut position the view has to (0,0)
+	std::string                                 title = "PnCAE";    /// Stores the title of the window, as it is possible required when recreating the window
+	sf::View                                    view;               /// Our Camera that we are controlling
+	sf::RenderWindow                            window;             /// Window we are rendering to
+	float                                       zoom_level = 1.f;   /// The absolut zoom_level to the initated one
+
