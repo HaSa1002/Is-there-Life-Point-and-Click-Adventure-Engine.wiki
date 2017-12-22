@@ -169,3 +169,39 @@ Headers are alphabetically sorted, but allways following the order:
 	sf::RenderWindow                            window;             /// Window we are rendering to
 	float                                       zoom_level = 1.f;   /// The absolut zoom_level to the initated one
 
+# Syntactical Conventions #
+## Naming Conventions ##
+       Type               Convention
+    file name          PascalCase
+    namespace          PascalCase (except pc)
+    type               PascalCase
+    function, method   camelCase
+    variable           underscore_naming
+
+## Indentation ##
+Tabs are used
+
+## Space ##
+1. Parenthesis are preceded and followed by a space
+2. Rule 1. is not applied to function calls and declarations
+3. A space precedes and follows binary operators and assignment operators
+4. A space follows a comma
+5. No space between a type and its reference & or pointer * specifier
+6. When colon is used for inheritance or with an access modifier it is surrounded by a space on both sides
+7. No space at the end of lines
+
+## Declaration ##
+`const` is placed before the type when possible. See above for an example.
+
+## Lines ###
+1. Extra line at the end of a file
+2. One instruction per line
+3. Definitions are followes by an empty line
+4. Braces are placed in the same line
+5. If a line is too long: Break intelligently
+
+## Blocks ##
+Blocks are always indented by one extra level.
+
+## if else Statements ##
+If possible is the one-line version used.
