@@ -33,15 +33,64 @@ Extension: .hpp
 	//
 	////////////////////////////////////////////////////////////
 ### Include Guards ###
-The include guards following the format 'NAMESPACES_CLASSNAME'. Please note, that all namespaces are included, but seperated using the `_`char.  
-**Example:**  
-     #ifndef PC_RENDERING
-     #define PC_RENDERING
-     //Very important code ...
-     #endif // !PC_RENDERING  
-**or**  
-     #ifndef PC_LVLEDITOR_MAINMENUE
-     #define PC_LVLEDITOR_MAINMENUE
-     //Very important code ...
-     #endif // !PC_LVLEDITOR_MAINMENUE  
+The include guards following the format 'NAMESPACES_CLASSNAME'. Please note, that all namespaces are included, but seperated using the `_` char.
+**Example:**
+
+	#ifndef PC_RENDERING
+	#define PC_RENDERING
+	//Very important code ...
+	#endif // !PC_RENDERING  
+
+**or**
+
+	#ifndef PC_LVLEDITOR_MAINMENUE
+	#define PC_LVLEDITOR_MAINMENUE
+	//Very important code ...
+	#endif // !PC_LVLEDITOR_MAINMENUE 
+
 ### Includes ###
+Header get a introduction label in front.  
+Headers are alphabetically sorted, but allways following the order:
+1. ITLengine headers
+2. Dependency headers
+3. Standard library headers
+
+**Example:**
+
+	#ifndef PC_RENDERING
+	#define PC_RENDERING
+	
+	////////////////////////////////////////////////////////////
+	// Headers
+	////////////////////////////////////////////////////////////
+	#include "Menue.hpp"
+	
+	#include <SFML\Window.hpp>
+	#include <SFML\Graphics.hpp>
+	
+	#include <vector>
+	#include <memory>
+
+### Class Definitons ###
+1. Public block
+2. Protected block
+3. Private block
+
+### Comments and Documentation ###
+* Since the doc generating tool isn't decided yet the introduction arguments aren't finally set. Use the temporary arguments instead:
+  * param
+  * remark
+  * returns
+  * see
+  * class
+* Everything should be documented
+* The first phrase has no dot
+* Doc arguments are grouped together
+* Empty line between groups
+* Only single line comments
+* Important block comments (e.g. doc) have delimiting lines before and after, each composed of 60 slashes
+* Doc comments using `///`
+* Empty line at the end of a doc comment
+* Attribute and enum comments are inline
+* Class doc is split into a short introduction sentence and a big description
+* Examples are nice, but may included later
