@@ -1,8 +1,7 @@
-# Code Style Guide #
 Heavily inspired by the [SFML Style Guide](https://www.sfml-dev.org/style.php)
-## General ##
+# General #
 * C++11 is used
-## Header files ##
+# Header files #
 Extension: .hpp
 1. License block
 2. Opening include guard
@@ -12,7 +11,7 @@ Extension: .hpp
 6. Closing namespace `pc`
 7. Closing include guard
 8. Extended class comment
-### License block ###
+## License block ##
 	////////////////////////////////////////////////////////////
 	// 
 	// ITLengine - Is there Life? Point and Click Adventure Engine
@@ -32,7 +31,7 @@ Extension: .hpp
 	// SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	//
 	////////////////////////////////////////////////////////////
-### Include Guards ###
+## Include Guards ##
 The include guards following the format 'NAMESPACES_CLASSNAME'. Please note, that all namespaces are included, but seperated using the `_` char.
 **Example:**
 
@@ -48,7 +47,7 @@ The include guards following the format 'NAMESPACES_CLASSNAME'. Please note, tha
 	//Very important code ...
 	#endif // !PC_LVLEDITOR_MAINMENUE 
 
-### Includes ###
+## Includes ##
 Header get a introduction label in front.  
 Headers are alphabetically sorted, but allways following the order:
 1. ITLengine headers
@@ -71,7 +70,7 @@ Headers are alphabetically sorted, but allways following the order:
 	#include <vector>
 	#include <memory>
 
-### Class Definitons ###
+## Class Definitons ##
 1. Public block
 2. Protected block
 3. Private block
