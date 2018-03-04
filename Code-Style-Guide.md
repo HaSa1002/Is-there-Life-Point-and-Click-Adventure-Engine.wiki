@@ -1,6 +1,6 @@
 Heavily inspired by the [SFML Style Guide](https://www.sfml-dev.org/style.php)
 # General #
-* C++11 is used
+* C++14 is used
 
 ## Labels ##
 **Header label:**
@@ -173,7 +173,7 @@ Headers are alphabetically sorted, but allways following the order:
 ## Naming Conventions ##
        Type               Convention
     file name          PascalCase
-    namespace          PascalCase (except pc)
+    namespace          PascalCase (except pc, mb, cs)
     type               PascalCase
     function, method   camelCase
     variable           underscore_naming
