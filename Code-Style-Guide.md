@@ -1,6 +1,6 @@
 Heavily inspired by the [SFML Style Guide](https://www.sfml-dev.org/style.php)
 # General #
-* C++14 is used
+* C++17 is used
 
 ## Labels ##
 **Header label:**
