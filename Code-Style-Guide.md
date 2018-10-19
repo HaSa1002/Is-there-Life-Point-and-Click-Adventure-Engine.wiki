@@ -28,8 +28,8 @@ Extension: .hpp
 ## License block ##
 	////////////////////////////////////////////////////////////
 	// 
-	// ITLengine - Is there Life? Point and Click Adventure Engine
-	// Copyright (c) 2017 Johannes Witt (johawitt@outlook.de)
+	// ITLengine - Is there Life? Engine
+	// Copyright (c) 2017 - 2018 Johannes Witt (johawitt@outlook.de)
 	//
 	// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
 	// files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify,
@@ -46,20 +46,9 @@ Extension: .hpp
 	//
 	////////////////////////////////////////////////////////////
 ## Include Guards ##
-The include guards following the format 'NAMESPACES_CLASSNAME'. Please note, that all namespaces are included, but seperated using the `_` char.
-**Example:**
+We are using
+``#pragma once``
 
-	#ifndef PC_RENDERING
-	#define PC_RENDERING
-	//Very important code ...
-	#endif // !PC_RENDERING  
-
-**or**
-
-	#ifndef PC_LVLEDITOR_MAINMENUE
-	#define PC_LVLEDITOR_MAINMENUE
-	//Very important code ...
-	#endif // !PC_LVLEDITOR_MAINMENUE 
 
 ## Includes ##
 Header get a introduction label in front.  
@@ -170,13 +159,17 @@ Headers are alphabetically sorted, but allways following the order:
 	float                                       zoom_level = 1.f;   /// The absolut zoom_level to the initated one
 
 # Syntactical Conventions #
+
 ## Naming Conventions ##
        Type               Convention
     file name          PascalCase
-    namespace          PascalCase (except pc, mb, cs)
+    namespace          PascalCase (except itl)
     type               PascalCase
     function, method   camelCase
     variable           underscore_naming
+
+If typedefinitons are used, especially in templates, the make sure to do:
+``using TypeName = very::ComplicatedClass::Struct;``
 
 ## Indentation ##
 Tabs are used
